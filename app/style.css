@@ -85,6 +85,17 @@ h3 a:hover { color: var(--amber-deep); text-decoration: underline; }
 .stats span { font-size: 13px; color: var(--muted); }
 .stat-best strong { font-size: 22px; }
 
+/* --- Daily re-check note --- */
+.update-note {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber-deep);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  margin: 12px 0 4px;
+}
+
 /* --- Top picks --- */
 .picks { margin-top: 8px; }
 .pick-list {

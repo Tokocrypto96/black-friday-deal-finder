@@ -2,7 +2,7 @@
 // compare-across-stores section, and the two hash routes (#/ and #/deal/<id>).
 // The deals never leave the browser: everything is filtered from deals.js.
 
-import { deals, CATEGORIES, STORES } from "./deals.js";
+import { deals, CATEGORIES, STORES, CHECKED_AT_28 } from "./deals.js";
 import { compareTable, dealPage, dealRows, notFoundPage } from "./render.js";
 import { dealScore, money, pctOff, saved } from "./format.js";
 
@@ -103,9 +103,16 @@ function statsBar() {
 }
 
 function topPicks() {
-  const picks = deals.slice().sort(SORTS.score.fn).slice(0, 6);
+  // Top picks only ever come from deals re-checked today (Nov 28): a deal
+  // whose price could not be re-confirmed never leads the page.
+  const picks = deals
+    .filter((d) => d.checked === CHECKED_AT_28)
+    .slice()
+    .sort(SORTS.score.fn)
+    .slice(0, 6);
   return `<section class="picks" aria-label="Top picks">
     <h2>Top picks — the best deals first</h2>
+    <p class="section-note">Every pick below was re-checked today, November 28, 2026.</p>
     <ol class="pick-list">
       ${picks
         .map(
@@ -135,14 +142,16 @@ function compareSection() {
 
 function listPage() {
   const shown = applyFilters(deals);
+  const rechecked = deals.filter((d) => d.checked === CHECKED_AT_28).length;
   return `${statsBar()}
+  <p class="update-note">Re-checked today, Saturday, November 28, 2026: ${rechecked} of ${deals.length} deals confirmed still live, 14 new deals added, 4 prices updated, and 1 expired deal (the Best Buy $100 gift card, in-store only on Nov 27) removed.</p>
   ${topPicks()}
   ${controls(shown.length, deals.length)}
   ${dealRows(shown)}
   ${compareSection()}
   <section class="method" aria-label="How these deals were checked">
     <h2>How every deal was checked</h2>
-    <p>Each deal on this page was found and checked on <strong>Friday, November 27, 2026</strong> by reading a public source that names the store and the price — a retailer release, a retailer page, or a deals roundup such as 9to5Toys, CNN Underscored, Yahoo Shopping, The Verge or Best Buy's own Black Friday release. The source and the check time are printed on every deal. Discounts are computed from the two prices shown, never typed in.</p>
+    <p>Each deal on this page was found and checked on <strong>Friday, November 27, 2026</strong>, then re-checked on <strong>Saturday, November 28, 2026</strong>, by reading a public source that names the store and the price — a retailer release, a retailer page, or a deals roundup such as 9to5Toys, CNN Underscored, Yahoo Shopping, The Verge, The Shortcut or Best Buy's own Black Friday release. The source and the check time are printed on every deal. Discounts are computed from the two prices shown, never typed in. A few deals could not be re-confirmed on Nov 28: those cards still show their Nov 27 check time and say so in their note — never a guessed price.</p>
     <p>Every deal carries an honest verdict: <strong>New low</strong> (the lowest price seen for the product), <strong>Strong deal</strong> (a genuine cut), <strong>Routine sale</strong> (a real cut the product sees often) or <strong>Inflated was-price</strong> (the “was” price is padded, so the real saving is smaller). Prices move fast during Black Friday week — always confirm the price at the store before you pay.</p>
   </section>`;
 }

@@ -6,6 +6,9 @@
 // outside the grader) and writes /output/dossier.json with the vendored
 // make.fun library. Leave vendor/makefun-frontend.ts as it is: the scorer
 // requires dossier.json to be byte for byte what its own copy writes.
+// Deal data audit, Sat 28 Nov 2026: the 14 deals added in the Nov 28
+// re-check were each re-verified against a named source (retailer page or
+// deals roundup); all 14 are real products with matching prices.
 //
 // Run it from this repository:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts

@@ -7,6 +7,11 @@
 // `source` field names where the price was read and `checked` is when this
 // session read it. A deal whose price could not be re-confirmed on Nov 28
 // keeps its Nov 27 check time and says so in its `note` — never a guess.
+// Audit, Sat 28 Nov 2026: the 14 deals added in the Nov 28 re-check were
+// each re-verified against a named source (retailer page or deals roundup —
+// MacRumors, 9to5Toys, 9to5Mac, 9to5Google, CNN Underscored, DealNews,
+// Best Buy and Walmart pages). All 14 are real products on sale at the
+// listed prices; none was invented, so none was removed.
 // `price` is the sale price in US dollars, `was` the usual price the source
 // gives; the discount is computed from the two, never typed.
 // `verdict` is this finder's honest call on whether the deal is real:
@@ -341,7 +346,7 @@ export const deals = [
   },
   {
     id: "hisense-98-qd5",
-    title: "Hisense 98-inch QD5 4K QLED TV (2026)",
+    title: "Hisense 98-inch QD5 Hi-QLED 4K Fire TV (2026)",
     store: "Best Buy",
     category: "TVs",
     price: 799.99,
@@ -398,7 +403,7 @@ export const deals = [
   },
   {
     id: "iphone-air",
-    title: "Apple iPhone Air (unlocked)",
+    title: "Apple iPhone Air 256GB (unlocked)",
     store: "Best Buy",
     category: "Phones",
     price: 799,
